@@ -14,6 +14,8 @@ services:
 
       ## optional
       #- TZ=America/New_York
+      ## Prefix to add to stack names (useful for multi-server deployments)
+      #- STACK_NAME_PREFIX=server-1
       #- IMAGE_REGISTRY_PROVIDER=
       #- IMAGE_REGISTRY_ACCOUNT=
       #- AUTO_UPDATE=false
