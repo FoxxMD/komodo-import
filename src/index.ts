@@ -58,6 +58,7 @@ try {
 
     const importOptions: CommonImportOptions = {
         server: process.env.SERVER_NAME,
+        stackNamePrefix: isUndefinedOrEmptyString(process.env.STACK_NAME_PREFIX) ? undefined : process.env.STACK_NAME_PREFIX.trim(),
         imageRegistryProvider: process.env.IMAGE_REGISTRY_PROVIDER,
         imageRegistryAccount: process.env.IMAGE_REGISTRY_ACCOUNT,
         autoUpdate: isUndefinedOrEmptyString(process.env.AUTO_UPDATE) ? undefined : parseBool(process.env.AUTO_UPDATE),

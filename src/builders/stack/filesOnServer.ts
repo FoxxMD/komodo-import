@@ -20,6 +20,7 @@ export const buildFileStack = async (path: string, options: BuildFileStackOption
         autoUpdate,
         pollForUpdate,
         server,
+        stackNamePrefix,
         hostParentPath,
         composeFiles = [],
         projectName,
@@ -37,10 +38,16 @@ export const buildFileStack = async (path: string, options: BuildFileStackOption
     let logJson = isDebugMode();
 
     try {
+        const originalName = projectName ?? folderName;
+        const prefixedName = stackNamePrefix
+            ? `${stackNamePrefix}-${originalName}`
+            : originalName;
+
         stack = {
-            name: projectName ?? folderName,
+            name: prefixedName,
             config: {
                 server,
+                project_name: stackNamePrefix ? originalName : undefined,
                 run_directory: join(hostParentPath, folderName),
                 files_on_host: true,
                 registry_account: imageRegistryAccount,
