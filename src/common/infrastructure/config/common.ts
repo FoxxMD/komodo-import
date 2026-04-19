@@ -1,5 +1,6 @@
 export interface CommonImportOptions {
     server: string
+    stackNamePrefix?: string
     imageRegistryProvider?: string
     imageRegistryAccount?: string
     autoUpdate?: boolean

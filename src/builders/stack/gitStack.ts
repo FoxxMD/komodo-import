@@ -22,6 +22,7 @@ export const buildGitStack = async (path: string, options: BuildGitStackOptions)
         autoUpdate,
         pollForUpdate,
         server,
+        stackNamePrefix,
         projectName,
         composeFiles = [],
         writeEnv = false,
@@ -103,10 +104,16 @@ export const buildGitStack = async (path: string, options: BuildGitStackOptions)
     let logJson = isDebugMode();
 
     try {
+        const originalName = projectName ?? folderName;
+        const prefixedName = stackNamePrefix
+            ? `${stackNamePrefix}-${originalName}`
+            : originalName;
+
         stack = {
-            name: projectName ?? folderName,
+            name: prefixedName,
             config: {
                 server,
+                project_name: stackNamePrefix ? originalName : undefined,
                 registry_account: imageRegistryAccount,
                 registry_provider: imageRegistryProvider,
                 auto_update: autoUpdate,
